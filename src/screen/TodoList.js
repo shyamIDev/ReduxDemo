@@ -1,4 +1,3 @@
-
 import React, { useState } from 'react';
 import {
   View,
@@ -27,9 +26,21 @@ const TodoList = () => {
     dispatch(removeTodo(index));
   };
 
+  const renderItem = ({ item, index }) => (
+    <View style={styles.todoRow}>
+      <Text style={styles.todoItem}>{item}</Text>
+      <TouchableOpacity
+        style={styles.removeButton}
+        onPress={() => handleRemoveTodo(index)}
+      >
+        <Text style={styles.removeText}>Remove</Text>
+      </TouchableOpacity>
+    </View>
+  );
+
   return (
     <View style={styles.container}>
-      <Text style={styles.heading}> Todo List</Text>
+      <Text style={styles.heading}>Todo List</Text>
 
       <TextInput
         value={input}
@@ -45,11 +56,7 @@ const TodoList = () => {
       <FlatList
         data={todos}
         keyExtractor={(item, index) => index.toString()}
-        renderItem={({ item, index }) => (
-          <TouchableOpacity onPress={() => handleRemoveTodo(index)}>
-            <Text style={styles.todoItem}>{item}</Text>
-          </TouchableOpacity>
-        )}
+        renderItem={renderItem}
         style={styles.list}
       />
     </View>
@@ -95,12 +102,17 @@ const styles = StyleSheet.create({
   list: {
     marginTop: 10,
   },
-  todoItem: {
-    fontSize: 18,
-    padding: 15,
+
+  // NEW: row container for item + remove button
+  todoRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
     backgroundColor: '#ffffff',
     borderRadius: 10,
     marginBottom: 10,
+    paddingVertical: 12,
+    paddingHorizontal: 12,
     borderRightWidth: 5,
     borderRightColor: '#007aff',
     elevation: 2,
@@ -108,6 +120,25 @@ const styles = StyleSheet.create({
     shadowOffset: { width: 0, height: 1 },
     shadowOpacity: 0.2,
     shadowRadius: 2,
+  },
+  todoItem: {
+    fontSize: 18,
+    flex: 1,
+    paddingRight: 10,
+    color: '#333',
+  },
+
+  removeButton: {
+    backgroundColor: 'red', 
+    paddingVertical: 8,
+    paddingHorizontal: 12,
+    borderRadius: 8,
+    alignSelf: 'flex-start',
+  },
+  removeText: {
+    color: '#fff',
+    fontWeight: '600',
+    fontSize: 14,
   },
 });
 
